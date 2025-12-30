@@ -1,0 +1,27 @@
+:root{--bg:#0f1724;--card:#0b1220;--accent:#7dd3fc;--muted:#94a3b8;--text:#e6eef8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#071128, #0b1220);color:var(--text);height:100vh;display:flex;align-items:stretch}
+#app{width:100%;max-width:1100px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+header h1{margin:0;font-size:20px}
+#userArea input{padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);margin-right:8px}
+#userArea button{padding:8px 12px;border-radius:6px;border:0;background:var(--accent);color:#012}
+main{display:flex;gap:12px}
+aside#users{width:200px;background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;height:70vh;overflow:auto}
+section#chat{flex:1;display:flex;flex-direction:column;height:70vh}
+ul#messages{list-style:none;padding:12px;margin:0;flex:1;overflow:auto}
+li.message{background:rgba(255,255,255,0.02);margin-bottom:8px;padding:8px;border-radius:8px}
+.meta{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.text{white-space:pre-wrap}
+form#sendForm{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,0.02)}
+form#sendForm input{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+form#sendForm button{padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#012}
+@media(max-width:720px){main{flex-direction:column}aside#users{width:auto;height:120px}}
+
+/* Shorts styles */
+#shortsSection{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;height:70vh;overflow:auto}
+#shortsToolbar{display:flex;align-items:center;gap:8px}
+.short{border-bottom:1px solid rgba(255,255,255,0.03);padding:8px}
+.s-meta{color:var(--muted);font-size:12px}
+.s-text{margin-top:6px}
+

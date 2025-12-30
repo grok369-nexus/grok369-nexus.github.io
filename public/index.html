@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nexus — Chat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Nexus</h1>
+      <div id="userArea">
+        <input id="nameInput" placeholder="Enter display name (optional)" />
+        <select id="roleSelect">
+          <option value="">Role (optional)</option>
+          <option value="Mentor">Mentor</option>
+          <option value="Peer">Peer</option>
+          <option value="Collaborator">Collaborator</option>
+        </select>
+        <input id="locationInput" placeholder="City / Region (optional)" style="width:160px" />
+        <button id="intentBtn">Intents</button>
+        <button id="joinBtn">Join</button>
+        <button id="shortsBtn">Shorts</button>
+      </div>
+    </header>
+
+    <main>
+      <aside id="users">Users</aside>
+      <section id="chat">
+        <ul id="messages"></ul>
+        <form id="sendForm">
+          <input id="messageInput" autocomplete="off" placeholder="Type a message" />
+          <button>Send</button>
+        </form>
+      </section>
+      <section id="shortsSection" style="display:none">
+        <div id="shortsToolbar">
+          <button id="closeShorts">Close</button>
+          <form id="shortPostForm" enctype="multipart/form-data">
+            <input id="shortText" placeholder="Share a short (text)" />
+            <input id="shortMedia" type="file" accept="image/*,video/*" />
+            <button type="submit">Post</button>
+          </form>
+        </div>
+        <div id="shortsFeed"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

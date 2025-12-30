@@ -1,0 +1,5 @@
+
+> nexus-mvp@0.1.0 start
+> node server.js
+
+Nexus server listening on http://localhost:3000
