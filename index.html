@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ridgemont Academy — Excellence in Every Direction</title>
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            50:  '#eef1f6',
+            100: '#d6ddea',
+            200: '#adbbd5',
+            300: '#8499c0',
+            400: '#5b76ab',
+            500: '#3a5590',
+            600: '#213a6b',
+            700: '#162a4f',
+            800: '#0f1e3a',
+            850: '#0b1730',
+            900: '#081124',
+            950: '#050c19',
+          },
+          teal: {
+            400: '#2dd4bf',
+            500: '#14b8a6',
+            600: '#0d9488',
+          },
+        },
+        fontFamily: {
+          display: ['"Sora"', 'sans-serif'],
+          body: ['"Inter"', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Sora', sans-serif; }
+
+  /* Custom scrollbar for a polished feel */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #5b76ab; border-radius: 999px; }
+
+  /* Modal / overlay transitions */
+  .modal-overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-panel {
+    transform: translateY(24px) scale(0.98);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+  .modal-overlay.active .modal-panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+  }
+
+  /* Hero snapshot slider fade */
+  .snapshot-slide {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.6s ease;
+  }
+  .snapshot-slide.active {
+    opacity: 1;
+    position: relative;
+  }
+
+  /* Focus visibility for accessibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #2dd4bf;
+    outline-offset: 2px;
+  }
+
+  .tab-underline {
+    position: relative;
+  }
+  .tab-underline.active::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: #14b8a6;
+    border-radius: 2px;
+  }
+</style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-900 dark:text-slate-200 transition-colors duration-300">
+
+<!-- ============================= NAVIGATION ============================= -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-40 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md border-b border-slate-200 dark:border-navy-700 transition-colors duration-300">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#top" class="flex items-center gap-2.5 shrink-0">
+      <div class="w-9 h-9 rounded-lg bg-navy-800 dark:bg-teal-500 flex items-center justify-center">
+        <i data-lucide="compass" class="w-5 h-5 text-teal-400 dark:text-navy-900"></i>
+      </div>
+      <div class="leading-none">
+        <p class="font-display font-bold text-navy-800 dark:text-white text-[15px] tracking-tight">RIDGEMONT</p>
+        <p class="text-[10px] tracking-[0.2em] text-slate-500 dark:text-slate-400">ACADEMY · EST. 1962</p>
+      </div>
+    </a>
+
+    <!-- Desktop Links -->
+    <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600 dark:text-slate-300">
+      <a href="#academics" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Academics</a>
+      <a href="#stats" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Our Impact</a>
+      <a href="#news" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">News</a>
+      <a href="#contact" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Contact</a>
+    </div>
+
+    <!-- Right controls -->
+    <div class="flex items-center gap-3">
+      <!-- Dark mode toggle -->
+      <button id="theme-toggle" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
+        <i data-lucide="sun" id="icon-sun" class="w-5 h-5 hidden dark:block"></i>
+        <i data-lucide="moon" id="icon-moon" class="w-5 h-5 block dark:hidden"></i>
+      </button>
+
+      <!-- Portal Login button -->
+      <button id="open-login-modal" class="hidden sm:inline-flex items-center gap-2 bg-navy-800 dark:bg-teal-500 hover:bg-navy-700 dark:hover:bg-teal-400 text-white dark:text-navy-900 font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors shadow-sm">
+        <i data-lucide="log-in" class="w-4 h-4"></i>
+        Portal Login
+      </button>
+
+      <!-- Mobile menu button -->
+      <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-700">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu panel -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-navy-700 bg-white dark:bg-navy-900 px-5 py-4 space-y-3">
+    <a href="#academics" class="block py-1.5 text-slate-600 dark:text-slate-300 font-medium">Academics</a>
+    <a href="#stats" class="block py-1.5 text-slate-600 dark:text-slate-300 font-medium">Our Impact</a>
+    <a href="#news" class="block py-1.5 text-slate-600 dark:text-slate-300 font-medium">News</a>
+    <a href="#contact" class="block py-1.5 text-slate-600 dark:text-slate-300 font-medium">Contact</a>
+    <button id="open-login-modal-mobile" class="w-full inline-flex items-center justify-center gap-2 bg-navy-800 dark:bg-teal-500 text-white dark:text-navy-900 font-semibold text-sm px-4 py-2.5 rounded-lg mt-2">
+      <i data-lucide="log-in" class="w-4 h-4"></i> Portal Login
+    </button>
+  </div>
+</header>
+
+<!-- ============================= HERO ============================= -->
+<section id="top" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-white to-slate-50 dark:from-navy-900 dark:to-navy-850">
+  <!-- decorative background accent -->
+  <div class="absolute -top-24 -right-24 w-96 h-96 bg-teal-400/10 dark:bg-teal-400/10 rounded-full blur-3xl"></div>
+  <div class="absolute top-40 -left-24 w-72 h-72 bg-navy-400/10 rounded-full blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 relative grid lg:grid-cols-2 gap-14 items-center">
+
+    <!-- Left: copy -->
+    <div>
+      <div class="inline-flex items-center gap-2 bg-teal-500/10 text-teal-700 dark:text-teal-400 text-xs font-semibold tracking-wide px-3 py-1.5 rounded-full mb-6">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        ADMISSIONS OPEN FOR FALL 2026
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] text-navy-900 dark:text-white tracking-tight">
+        Where curious minds
+        <span class="relative inline-block text-teal-600 dark:text-teal-400">
+          become
+        </span>
+        capable leaders.
+      </h1>
+
+      <p class="mt-6 text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+        Ridgemont Academy pairs rigorous academics with a close-knit campus community — giving every student the attention, challenge, and confidence to thrive well beyond graduation.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row gap-4">
+        <a href="#academics" class="inline-flex items-center justify-center gap-2 bg-navy-800 dark:bg-teal-500 hover:bg-navy-700 dark:hover:bg-teal-400 text-white dark:text-navy-900 font-semibold px-6 py-3.5 rounded-xl transition-all shadow-md shadow-navy-800/10 hover:shadow-lg hover:-translate-y-0.5">
+          Explore Academics
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-slate-300 dark:border-navy-600 hover:border-teal-500 dark:hover:border-teal-400 text-navy-800 dark:text-white font-semibold px-6 py-3.5 rounded-xl transition-all">
+          Apply Now
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- trust row -->
+      <div class="mt-10 flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+        <div class="flex -space-x-3">
+          <div class="w-9 h-9 rounded-full bg-navy-600 border-2 border-white dark:border-navy-900 flex items-center justify-center text-white text-xs font-semibold">JM</div>
+          <div class="w-9 h-9 rounded-full bg-teal-600 border-2 border-white dark:border-navy-900 flex items-center justify-center text-white text-xs font-semibold">RK</div>
+          <div class="w-9 h-9 rounded-full bg-navy-400 border-2 border-white dark:border-navy-900 flex items-center justify-center text-white text-xs font-semibold">AS</div>
+        </div>
+        <p>Trusted by <span class="font-semibold text-navy-800 dark:text-white">1,200+ families</span> across the region</p>
+      </div>
+    </div>
+
+    <!-- Right: interactive "campus snapshot" slider -->
+    <div class="relative">
+      <div class="relative rounded-2xl border border-slate-200 dark:border-navy-700 bg-white dark:bg-navy-800 shadow-xl shadow-navy-900/5 overflow-hidden">
+
+        <!-- image area -->
+        <div class="relative h-72 sm:h-96 bg-gradient-to-br from-navy-700 to-navy-900">
+          <div id="snapshot-1" class="snapshot-slide active flex flex-col items-center justify-center gap-3 text-center px-6">
+            <i data-lucide="flask-conical" class="w-14 h-14 text-teal-400"></i>
+            <p class="font-display font-semibold text-white text-lg">STEM Innovation Lab</p>
+            <p class="text-slate-300 text-sm max-w-xs">Students prototype real solutions with our robotics & biotech program.</p>
+          </div>
+          <div id="snapshot-2" class="snapshot-slide flex flex-col items-center justify-center gap-3 text-center px-6">
+            <i data-lucide="palette" class="w-14 h-14 text-teal-400"></i>
+            <p class="font-display font-semibold text-white text-lg">Fine & Performing Arts</p>
+            <p class="text-slate-300 text-sm max-w-xs">From black-box theatre to studio ceramics — creativity has a home here.</p>
+          </div>
+          <div id="snapshot-3" class="snapshot-slide flex flex-col items-center justify-center gap-3 text-center px-6">
+            <i data-lucide="trophy" class="w-14 h-14 text-teal-400"></i>
+            <p class="font-display font-semibold text-white text-lg">Varsity Athletics</p>
+            <p class="text-slate-300 text-sm max-w-xs">14 regional championships across 9 sports in the last five years.</p>
+          </div>
+        </div>
+
+        <!-- slider controls -->
+        <div class="flex items-center justify-center gap-2 py-4 bg-white dark:bg-navy-800">
+          <button data-slide="1" class="snapshot-dot w-8 h-1.5 rounded-full bg-teal-500 transition-all" aria-label="Show STEM slide"></button>
+          <button data-slide="2" class="snapshot-dot w-8 h-1.5 rounded-full bg-slate-200 dark:bg-navy-600 transition-all" aria-label="Show Arts slide"></button>
+          <button data-slide="3" class="snapshot-dot w-8 h-1.5 rounded-full bg-slate-200 dark:bg-navy-600 transition-all" aria-label="Show Athletics slide"></button>
+        </div>
+      </div>
+
+      <!-- floating badge -->
+      <div class="absolute -bottom-6 -left-6 hidden sm:flex items-center gap-3 bg-white dark:bg-navy-800 border border-slate-200 dark:border-navy-700 rounded-xl px-4 py-3 shadow-lg">
+        <div class="w-10 h-10 rounded-lg bg-teal-500/10 flex items-center justify-center">
+          <i data-lucide="award" class="w-5 h-5 text-teal-600 dark:text-teal-400"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Accredited Since</p>
+          <p class="font-display font-bold text-navy-800 dark:text-white text-sm">1968</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= QUICK STATS ============================= -->
+<section id="stats" class="relative -mt-2 pb-16">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="bg-navy-800 dark:bg-navy-800 rounded-2xl shadow-xl shadow-navy-900/10 grid grid-cols-2 sm:grid-cols-4 divide-x divide-navy-700">
+
+      <div class="px-4 py-8 sm:py-10 text-center">
+        <p class="font-display font-bold text-3xl sm:text-4xl text-teal-400">98%</p>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300">Graduation Rate</p>
+      </div>
+      <div class="px-4 py-8 sm:py-10 text-center">
+        <p class="font-display font-bold text-3xl sm:text-4xl text-teal-400">50+</p>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300">Extracurriculars</p>
+      </div>
+      <div class="px-4 py-8 sm:py-10 text-center border-t sm:border-t-0 divide-navy-700">
+        <p class="font-display font-bold text-3xl sm:text-4xl text-teal-400">1:15</p>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300">Teacher-to-Student Ratio</p>
+      </div>
+      <div class="px-4 py-8 sm:py-10 text-center border-t sm:border-t-0">
+        <p class="font-display font-bold text-3xl sm:text-4xl text-teal-400">32</p>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300">AP & Honors Courses</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ACADEMICS (brief supporting section) ============================= -->
+<section id="academics" class="py-20 lg:py-28 bg-white dark:bg-navy-900">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl mb-14">
+      <p class="text-teal-600 dark:text-teal-400 font-semibold text-sm tracking-wide mb-3">ACADEMICS</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight">A curriculum built around how students actually learn best.</h2>
+      <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">Small class sizes, project-based learning, and a faculty that knows every student by name — not just their transcript.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="p-7 rounded-2xl border border-slate-200 dark:border-navy-700 hover:border-teal-400 dark:hover:border-teal-500 transition-colors group">
+        <div class="w-12 h-12 rounded-xl bg-navy-800/5 dark:bg-teal-500/10 flex items-center justify-center mb-5 group-hover:bg-teal-500/10 transition-colors">
+          <i data-lucide="microscope" class="w-6 h-6 text-navy-700 dark:text-teal-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-navy-900 dark:text-white mb-2">STEM & Sciences</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Fully equipped labs and a dedicated robotics program from grade 6 onward.</p>
+      </div>
+      <div class="p-7 rounded-2xl border border-slate-200 dark:border-navy-700 hover:border-teal-400 dark:hover:border-teal-500 transition-colors group">
+        <div class="w-12 h-12 rounded-xl bg-navy-800/5 dark:bg-teal-500/10 flex items-center justify-center mb-5 group-hover:bg-teal-500/10 transition-colors">
+          <i data-lucide="book-open" class="w-6 h-6 text-navy-700 dark:text-teal-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-navy-900 dark:text-white mb-2">Humanities</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Discussion-based classrooms that build confident writers and critical thinkers.</p>
+      </div>
+      <div class="p-7 rounded-2xl border border-slate-200 dark:border-navy-700 hover:border-teal-400 dark:hover:border-teal-500 transition-colors group">
+        <div class="w-12 h-12 rounded-xl bg-navy-800/5 dark:bg-teal-500/10 flex items-center justify-center mb-5 group-hover:bg-teal-500/10 transition-colors">
+          <i data-lucide="globe" class="w-6 h-6 text-navy-700 dark:text-teal-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-lg text-navy-900 dark:text-white mb-2">World Languages</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Immersive Spanish, Mandarin, and French tracks with annual exchange trips.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= NEWS / ANNOUNCEMENTS ============================= -->
+<section id="news" class="py-20 lg:py-28 bg-slate-50 dark:bg-navy-850">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex items-end justify-between mb-14 flex-wrap gap-4">
+      <div>
+        <p class="text-teal-600 dark:text-teal-400 font-semibold text-sm tracking-wide mb-3">CAMPUS UPDATES</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight">Live Announcements & News</h2>
+      </div>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Click any update to read the full details.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6" id="announcement-grid">
+
+      <!-- Announcement 1 -->
+      <button class="announcement-card text-left bg-white dark:bg-navy-800 rounded-2xl border border-slate-200 dark:border-navy-700 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all"
+        data-title="Fall Open House — Save the Date"
+        data-date="July 18, 2026"
+        data-category="Admissions"
+        data-body="Ridgemont Academy will host its annual Fall Open House on Saturday, July 18th from 9:00 AM to 1:00 PM. Prospective families are invited to tour our newly renovated STEM wing, meet current faculty, sit in on live demo classes, and speak with our admissions team about the 2026 application cycle. Light refreshments will be provided in the main courtyard. Registration is encouraged but not required — simply arrive at the front office to receive your visitor badge and campus map.">
+        <div class="h-40 bg-gradient-to-br from-navy-700 to-navy-900 flex items-center justify-center">
+          <i data-lucide="calendar-days" class="w-10 h-10 text-teal-400"></i>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-[11px] font-semibold tracking-wide text-teal-600 dark:text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-full">ADMISSIONS</span>
+            <span class="text-xs text-slate-400">July 18, 2026</span>
+          </div>
+          <h3 class="font-display font-semibold text-navy-900 dark:text-white text-lg leading-snug mb-2">Fall Open House — Save the Date</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">Tour our renovated STEM wing and meet faculty at this year's open house.</p>
+          <span class="inline-flex items-center gap-1 text-teal-600 dark:text-teal-400 text-sm font-semibold mt-4">
+            Read more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+      </button>
+
+      <!-- Announcement 2 -->
+      <button class="announcement-card text-left bg-white dark:bg-navy-800 rounded-2xl border border-slate-200 dark:border-navy-700 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all"
+        data-title="Robotics Team Advances to Regional Finals"
+        data-date="July 10, 2026"
+        data-category="Achievement"
+        data-body="Congratulations to the Ridgemont Robotics Team, who placed 2nd at the State Qualifier and have officially advanced to the Regional Finals this September. The team of 12 students spent the spring semester designing and building an autonomous sorting robot, mentored by Ms. Alvarez in the STEM Innovation Lab. The Regional Finals will be held at Whitmore Convention Center, and the school will be arranging transportation for any families wishing to attend and cheer the team on."
+      >
+        <div class="h-40 bg-gradient-to-br from-teal-700 to-navy-800 flex items-center justify-center">
+          <i data-lucide="cpu" class="w-10 h-10 text-teal-300"></i>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-[11px] font-semibold tracking-wide text-teal-600 dark:text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-full">ACHIEVEMENT</span>
+            <span class="text-xs text-slate-400">July 10, 2026</span>
+          </div>
+          <h3 class="font-display font-semibold text-navy-900 dark:text-white text-lg leading-snug mb-2">Robotics Team Advances to Regional Finals</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">Our 12-student robotics team is headed to Regionals this September.</p>
+          <span class="inline-flex items-center gap-1 text-teal-600 dark:text-teal-400 text-sm font-semibold mt-4">
+            Read more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+      </button>
+
+      <!-- Announcement 3 -->
+      <button class="announcement-card text-left bg-white dark:bg-navy-800 rounded-2xl border border-slate-200 dark:border-navy-700 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all"
+        data-title="New Wellness Center Opens on Campus"
+        data-date="June 29, 2026"
+        data-category="Campus Life"
+        data-body="This month, Ridgemont Academy officially opened its new Student Wellness Center, located adjacent to the library. The center offers a quiet study lounge, a licensed counselor on-site five days a week, and a peer-support program run by senior mentors. The initiative is part of the school's broader commitment to student mental health, following two years of planning with the Parent Advisory Board. Students can drop in during any free period, no appointment necessary."
+      >
+        <div class="h-40 bg-gradient-to-br from-navy-600 to-navy-900 flex items-center justify-center">
+          <i data-lucide="heart-handshake" class="w-10 h-10 text-teal-400"></i>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-[11px] font-semibold tracking-wide text-teal-600 dark:text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-full">CAMPUS LIFE</span>
+            <span class="text-xs text-slate-400">June 29, 2026</span>
+          </div>
+          <h3 class="font-display font-semibold text-navy-900 dark:text-white text-lg leading-snug mb-2">New Wellness Center Opens on Campus</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">A new drop-in wellness center is now open beside the library.</p>
+          <span class="inline-flex items-center gap-1 text-teal-600 dark:text-teal-400 text-sm font-semibold mt-4">
+            Read more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section id="contact" class="py-20 lg:py-28 bg-white dark:bg-navy-900">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-5 gap-12">
+
+    <!-- Left info -->
+    <div class="lg:col-span-2">
+      <p class="text-teal-600 dark:text-teal-400 font-semibold text-sm tracking-wide mb-3">GET IN TOUCH</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight mb-5">We'd love to hear from you.</h2>
+      <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">Questions about admissions, academics, or a campus visit? Send us a message and our office will respond within one business day.</p>
+
+      <div class="space-y-5">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg bg-teal-500/10 flex items-center justify-center shrink-0">
+            <i data-lucide="map-pin" class="w-5 h-5 text-teal-600 dark:text-teal-400"></i>
+          </div>
+          <div>
+            <p class="font-semibold text-navy-800 dark:text-white text-sm">Campus Address</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">482 Ridgemont Drive, Meadowbrook</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg bg-teal-500/10 flex items-center justify-center shrink-0">
+            <i data-lucide="phone" class="w-5 h-5 text-teal-600 dark:text-teal-400"></i>
+          </div>
+          <div>
+            <p class="font-semibold text-navy-800 dark:text-white text-sm">Front Office</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">(555) 019-4420</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg bg-teal-500/10 flex items-center justify-center shrink-0">
+            <i data-lucide="mail" class="w-5 h-5 text-teal-600 dark:text-teal-400"></i>
+          </div>
+          <div>
+            <p class="font-semibold text-navy-800 dark:text-white text-sm">Admissions Email</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">admissions@ridgemont.edu</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right form -->
+    <div class="lg:col-span-3">
+      <form id="contact-form" class="bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 rounded-2xl p-7 sm:p-9 relative overflow-hidden" novalidate>
+
+        <!-- Success state overlay -->
+        <div id="form-success" class="hidden absolute inset-0 bg-slate-50 dark:bg-navy-800 flex-col items-center justify-center text-center p-8 z-10">
+          <div class="w-16 h-16 rounded-full bg-teal-500/10 flex items-center justify-center mb-5">
+            <i data-lucide="check-circle-2" class="w-9 h-9 text-teal-500"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-navy-900 dark:text-white mb-2">Message sent!</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-xs">Thank you for reaching out. Our admissions office will get back to you within one business day.</p>
+          <button type="button" id="reset-form-btn" class="mt-6 text-sm font-semibold text-teal-600 dark:text-teal-400 hover:underline">Send another message</button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="name" class="block text-sm font-medium text-navy-800 dark:text-slate-200 mb-1.5">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Jordan Miles"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-900 text-sm placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-colors" />
+            <p class="error-msg hidden text-xs text-rose-500 mt-1.5">Please enter your name.</p>
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-navy-800 dark:text-slate-200 mb-1.5">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@email.com"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-900 text-sm placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-colors" />
+            <p class="error-msg hidden text-xs text-rose-500 mt-1.5">Please enter a valid email.</p>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <label for="subject" class="block text-sm font-medium text-navy-800 dark:text-slate-200 mb-1.5">Subject</label>
+          <select id="subject" name="subject" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-900 text-sm focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-colors">
+            <option>General Inquiry</option>
+            <option>Admissions</option>
+            <option>Campus Tour Request</option>
+            <option>Technical Support</option>
+          </select>
+        </div>
+
+        <div class="mt-5">
+          <label for="message" class="block text-sm font-medium text-navy-800 dark:text-slate-200 mb-1.5">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us how we can help..."
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-900 text-sm placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-colors resize-none"></textarea>
+          <p class="error-msg hidden text-xs text-rose-500 mt-1.5">Please enter a message.</p>
+        </div>
+
+        <button type="submit" id="contact-submit-btn" class="mt-7 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy-800 dark:bg-teal-500 hover:bg-navy-700 dark:hover:bg-teal-400 text-white dark:text-navy-900 font-semibold px-7 py-3 rounded-lg transition-colors">
+          <span id="contact-submit-label">Send Message</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="bg-navy-900 dark:bg-navy-950 text-slate-400 py-12 border-t border-navy-800">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-teal-500 flex items-center justify-center">
+        <i data-lucide="compass" class="w-4 h-4 text-navy-900"></i>
+      </div>
+      <span class="font-display font-bold text-white text-sm">RIDGEMONT ACADEMY</span>
+    </div>
+    <p class="text-xs">© 2026 Ridgemont Academy. All rights reserved. Prototype design.</p>
+    <div class="flex items-center gap-4">
+      <a href="#" aria-label="Facebook" class="hover:text-teal-400 transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+      <a href="#" aria-label="Instagram" class="hover:text-teal-400 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+      <a href="#" aria-label="Twitter" class="hover:text-teal-400 transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================= ANNOUNCEMENT MODAL ============================= -->
+<div id="announcement-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm">
+  <div class="modal-panel bg-white dark:bg-navy-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+    <div class="p-6 sm:p-8 overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <span id="modal-category" class="text-[11px] font-semibold tracking-wide text-teal-600 dark:text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-full">CATEGORY</span>
+        <button id="close-announcement-modal" aria-label="Close" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="modal-date" class="text-xs text-slate-400 mb-2">Date</p>
+      <h3 id="modal-title" class="font-display font-bold text-2xl text-navy-900 dark:text-white mb-4 leading-snug">Title</h3>
+      <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Body</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PORTAL LOGIN MODAL ============================= -->
+<div id="login-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm">
+  <div class="modal-panel bg-white dark:bg-navy-800 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+    <div class="p-7 sm:p-8">
+
+      <div class="flex items-start justify-between mb-6">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-navy-800 dark:bg-teal-500 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5 text-teal-400 dark:text-navy-900"></i>
+          </div>
+          <div>
+            <p class="font-display font-bold text-navy-900 dark:text-white text-base leading-none">Portal Login</p>
+            <p class="text-xs text-slate-400 mt-1">Secure access for the Ridgemont community</p>
+          </div>
+        </div>
+        <button id="close-login-modal" aria-label="Close" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-6 border-b border-slate-200 dark:border-navy-700 mb-6">
+        <button data-tab="student" class="login-tab tab-underline active pb-3 text-sm font-semibold text-navy-900 dark:text-white">Student Login</button>
+        <button data-tab="teacher" class="login-tab tab-underline pb-3 text-sm font-semibold text-slate-400">Teacher Login</button>
+      </div>
+
+      <!-- Student form -->
+      <form id="student-login-form" class="login-form space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-navy-800 dark:text-slate-200 mb-1.5">Student ID</label>
+          <input type="text" placeholder="e.g. RGA-20481" required
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-900 text-sm placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-colors" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-navy-800 dark:text-slate-200 mb-1.5">Password</label>
+          <input type="password" placeholder="••••••••" required
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-900 text-sm placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-colors" />
+        </div>
+        <button type="submit" class="login-submit-btn w-full inline-flex items-center justify-center gap-2 bg-navy-800 dark:bg-teal-500 hover:bg-navy-700 dark:hover:bg-teal-400 text-white dark:text-navy-900 font-semibold px-6 py-3 rounded-lg transition-colors">
+          <span class="btn-label">Log In as Student</span>
+          <i data-lucide="loader-2" class="btn-spinner w-4 h-4 animate-spin hidden"></i>
+        </button>
+        <p class="text-center text-xs text-slate-400">Forgot your password? <a href="#" class="text-teal-600 dark:text-teal-400 font-medium hover:underline">Reset it here</a></p>
+      </form>
+
+      <!-- Teacher form -->
+      <form id="teacher-login-form" class="login-form hidden space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-navy-800 dark:text-slate-200 mb-1.5">Staff Email</label>
+          <input type="email" placeholder="you@ridgemont.edu" required
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-900 text-sm placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-colors" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-navy-800 dark:text-slate-200 mb-1.5">Password</label>
+          <input type="password" placeholder="••••••••" required
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-900 text-sm placeholder:text-slate-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 outline-none transition-colors" />
+        </div>
+        <button type="submit" class="login-submit-btn w-full inline-flex items-center justify-center gap-2 bg-navy-800 dark:bg-teal-500 hover:bg-navy-700 dark:hover:bg-teal-400 text-white dark:text-navy-900 font-semibold px-6 py-3 rounded-lg transition-colors">
+          <span class="btn-label">Log In as Teacher</span>
+          <i data-lucide="loader-2" class="btn-spinner w-4 h-4 animate-spin hidden"></i>
+        </button>
+        <p class="text-center text-xs text-slate-400">Forgot your password? <a href="#" class="text-teal-600 dark:text-teal-400 font-medium hover:underline">Reset it here</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Toast for login success -->
+<div id="toast" class="fixed bottom-6 right-6 z-[60] translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+  <div class="flex items-center gap-3 bg-navy-900 dark:bg-teal-500 text-white dark:text-navy-900 px-5 py-4 rounded-xl shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+    <p id="toast-message" class="text-sm font-medium">Login successful. Welcome back!</p>
+  </div>
+</div>
+
+<script>
+  // Initialize Lucide icons
+  lucide.createIcons();
+
+  /* ============================= DARK / LIGHT MODE ============================= */
+  const themeToggle = document.getElementById('theme-toggle');
+  const htmlEl = document.documentElement;
+
+  // Apply saved preference on load, defaulting to light
+  function applyStoredTheme() {
+    const stored = window.__theme || 'light';
+    if (stored === 'dark') {
+      htmlEl.classList.add('dark');
+    } else {
+      htmlEl.classList.remove('dark');
+    }
+  }
+  window.__theme = 'light';
+  applyStoredTheme();
+
+  themeToggle.addEventListener('click', () => {
+    const isDark = htmlEl.classList.toggle('dark');
+    window.__theme = isDark ? 'dark' : 'light';
+  });
+
+  /* ============================= MOBILE MENU ============================= */
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  mobileMenuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  // Close mobile menu when a link is clicked
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+
+  /* ============================= HERO SNAPSHOT SLIDER ============================= */
+  const slides = [
+    document.getElementById('snapshot-1'),
+    document.getElementById('snapshot-2'),
+    document.getElementById('snapshot-3'),
+  ];
+  const dots = document.querySelectorAll('.snapshot-dot');
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    dots.forEach((d, i) => {
+      if (i === index) {
+        d.classList.add('bg-teal-500');
+        d.classList.remove('bg-slate-200', 'dark:bg-navy-600');
+      } else {
+        d.classList.remove('bg-teal-500');
+        d.classList.add('bg-slate-200', 'dark:bg-navy-600');
+      }
+    });
+    currentSlide = index;
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => showSlide(i));
+  });
+
+  // Auto-advance every 5 seconds
+  setInterval(() => {
+    showSlide((currentSlide + 1) % slides.length);
+  }, 5000);
+
+  /* ============================= GENERIC MODAL HELPERS ============================= */
+  function openModal(modalEl) {
+    modalEl.classList.add('active');
+    document.body.classList.add('overflow-hidden');
+  }
+  function closeModal(modalEl) {
+    modalEl.classList.remove('active');
+    document.body.classList.remove('overflow-hidden');
+  }
+
+  /* ============================= ANNOUNCEMENT MODAL ============================= */
+  const announcementModal = document.getElementById('announcement-modal');
+  const modalCategory = document.getElementById('modal-category');
+  const modalDate = document.getElementById('modal-date');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+
+  document.querySelectorAll('.announcement-card').forEach(card => {
+    card.addEventListener('click', () => {
+      modalCategory.textContent = card.dataset.category.toUpperCase();
+      modalDate.textContent = card.dataset.date;
+      modalTitle.textContent = card.dataset.title;
+      modalBody.textContent = card.dataset.body;
+      openModal(announcementModal);
+    });
+  });
+
+  document.getElementById('close-announcement-modal').addEventListener('click', () => closeModal(announcementModal));
+  announcementModal.addEventListener('click', (e) => {
+    if (e.target === announcementModal) closeModal(announcementModal);
+  });
+
+  /* ============================= PORTAL LOGIN MODAL ============================= */
+  const loginModal = document.getElementById('login-modal');
+  document.getElementById('open-login-modal').addEventListener('click', () => openModal(loginModal));
+  document.getElementById('open-login-modal-mobile').addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    openModal(loginModal);
+  });
+  document.getElementById('close-login-modal').addEventListener('click', () => closeModal(loginModal));
+  loginModal.addEventListener('click', (e) => {
+    if (e.target === loginModal) closeModal(loginModal);
+  });
+
+  // Tab switching (Student / Teacher)
+  const loginTabs = document.querySelectorAll('.login-tab');
+  const studentForm = document.getElementById('student-login-form');
+  const teacherForm = document.getElementById('teacher-login-form');
+
+  loginTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      loginTabs.forEach(t => {
+        t.classList.remove('active', 'text-navy-900', 'dark:text-white');
+        t.classList.add('text-slate-400');
+      });
+      tab.classList.add('active', 'text-navy-900', 'dark:text-white');
+      tab.classList.remove('text-slate-400');
+
+      if (tab.dataset.tab === 'student') {
+        studentForm.classList.remove('hidden');
+        teacherForm.classList.add('hidden');
+      } else {
+        teacherForm.classList.remove('hidden');
+        studentForm.classList.add('hidden');
+      }
+    });
+  });
+
+  // Mock login validation with loading spinner + toast
+  function handleLoginSubmit(form, roleLabel) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.login-submit-btn');
+      const label = btn.querySelector('.btn-label');
+      const spinner = btn.querySelector('.btn-spinner');
+
+      // Basic mock validation: ensure both fields are non-empty
+      const inputs = form.querySelectorAll('input');
+      let valid = true;
+      inputs.forEach(input => {
+        if (!input.value.trim()) valid = false;
+      });
+      if (!valid) {
+        label.textContent = 'Please fill all fields';
+        setTimeout(() => { label.textContent = `Log In as ${roleLabel}`; }, 1800);
+        return;
+      }
+
+      // Show loading state
+      label.textContent = 'Verifying...';
+      spinner.classList.remove('hidden');
+      btn.disabled = true;
+
+      setTimeout(() => {
+        spinner.classList.add('hidden');
+        label.textContent = `Log In as ${roleLabel}`;
+        btn.disabled = false;
+        closeModal(loginModal);
+        showToast(`Login successful. Welcome back, ${roleLabel}!`);
+        form.reset();
+      }, 1600);
+    });
+  }
+
+  handleLoginSubmit(studentForm, 'Student');
+  handleLoginSubmit(teacherForm, 'Teacher');
+
+  /* ============================= TOAST ============================= */
+  const toast = document.getElementById('toast');
+  const toastMessage = document.getElementById('toast-message');
+  let toastTimeout;
+
+  function showToast(message) {
+    toastMessage.textContent = message;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3500);
+  }
+
+  /* ============================= CONTACT FORM VALIDATION ============================= */
+  const contactForm = document.getElementById('contact-form');
+  const formSuccess = document.getElementById('form-success');
+  const nameField = document.getElementById('name');
+  const emailField = document.getElementById('email');
+  const messageField = document.getElementById('message');
+  const submitBtn = document.getElementById('contact-submit-btn');
+  const submitLabel = document.getElementById('contact-submit-label');
+
+  function showFieldError(field, show) {
+    const errorMsg = field.parentElement.querySelector('.error-msg');
+    if (show) {
+      field.classList.add('border-rose-400');
+      field.classList.remove('border-slate-300', 'dark:border-navy-600');
+      if (errorMsg) errorMsg.classList.remove('hidden');
+    } else {
+      field.classList.remove('border-rose-400');
+      field.classList.add('border-slate-300', 'dark:border-navy-600');
+      if (errorMsg) errorMsg.classList.add('hidden');
+    }
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    let valid = true;
+
+    if (!nameField.value.trim()) {
+      showFieldError(nameField, true);
+      valid = false;
+    } else {
+      showFieldError(nameField, false);
+    }
+
+    if (!isValidEmail(emailField.value.trim())) {
+      showFieldError(emailField, true);
+      valid = false;
+    } else {
+      showFieldError(emailField, false);
+    }
+
+    if (!messageField.value.trim()) {
+      showFieldError(messageField, true);
+      valid = false;
+    } else {
+      showFieldError(messageField, false);
+    }
+
+    if (!valid) return;
+
+    // Simulate a brief submit delay then show success state
+    submitLabel.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Send Message';
+      formSuccess.classList.remove('hidden');
+      formSuccess.classList.add('flex');
+    }, 1000);
+  });
+
+  document.getElementById('reset-form-btn').addEventListener('click', () => {
+    contactForm.reset();
+    formSuccess.classList.add('hidden');
+    formSuccess.classList.remove('flex');
+    [nameField, emailField, messageField].forEach(f => showFieldError(f, false));
+  });
+
+  /* ============================= CLOSE MODALS ON ESCAPE ============================= */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal(announcementModal);
+      closeModal(loginModal);
+    }
+  });
+</script>
+
+</body>
+</html>
